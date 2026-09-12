@@ -1,206 +1,62 @@
-# 🎨 Galería de Arte — María Elida Ultra
+# 🎨 Art Gallery — María Elida Ultra
 
-Sitio web artístico desarrollado en React + Vite para exhibición de obras pictóricas.
+🌍 **[English](README.md) · [Español](README.es.md)**
 
----
+> Art gallery website built with React and Vite to showcase original paintings, deployed to production on GitHub Pages.
 
-## 🚀 Demo
+🔗 **Live demo:** https://rodri1923.github.io/galeria-de-arte/
 
-👉 https://rodri1923.github.io/galeria-de-arte/
+## 📋 Overview
+A frontend project focused on a clean separation between content, data, and presentation, so the site can be updated and maintained over time without touching component code. Built with strict TypeScript typing throughout.
 
----
+## 🚀 Features
+- Responsive gallery with image carousel (Embla Carousel)
+- Lazy loading for non-critical images
+- Content, data, and layout kept in separate, swappable files
+- Category filtering (marinas, taperas, bodegones, etc.)
 
-## 🧱 Stack técnico
+## 🧱 Tech Stack
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- Embla Carousel
 
-* React
-* TypeScript
-* Vite
-* Tailwind CSS
-* Embla Carousel
+## 📁 Project Structure
+```
+public/
+  artworks/   → gallery images
+  site/       → layout images (hero, sections)
+src/
+  components/ → UI (Hero, Gallery, etc.)
+  content/    → site layout configuration (siteContent.ts)
+  data/       → artwork data (artworks.ts)
+  types/      → TypeScript types
+```
 
----
+## 🧠 Architecture
+The project separates **content**, **data**, and **presentation**:
+- `src/content/siteContent.ts` — structural layout images (hero, sections). No artwork data.
+- `src/data/artworks.ts` — gallery data source: images, categories, order, metadata.
+- `public/` — all images live here; the app references public paths, not imports.
 
-## 📁 Estructura del proyecto
-
+## ▶️ Getting Started
 ```bash
-/public
-  /artworks   → imágenes de obras (galería)
-  /site       → imágenes de layout (hero, secciones)
-
-/src
-  /components → UI (Hero, Gallery, etc.)
-  /content    → configuración visual del sitio
-  /data       → datos de obras
-  /types      → tipado TypeScript
+npm install
+npm run dev
 ```
-
----
-
-## 🧠 Arquitectura
-
-El proyecto separa **contenido**, **datos** y **presentación**:
-
-### 1. `siteContent.ts`
-
-Controla imágenes estructurales del layout:
-
-* Hero
-* Alternating section
-* Featured
-
-👉 No contiene artworks
-
----
-
-### 2. `artworks.ts`
-
-Fuente de datos de la galería:
-
-* imágenes
-* categorías
-* orden
-* metadata
-
-👉 Escalable a futuro (API / CMS)
-
----
-
-### 3. `/public`
-
-Todas las imágenes viven aquí:
-
-* `/artworks` → galería
-* `/site` → layout
-
-👉 No se usan imports de imágenes
-👉 Se usan rutas públicas
-
----
-
-## 🖼️ Cómo agregar nuevas obras
-
-### 1. Subir imagen
-
-```bash
-/public/artworks/006.jpg
-```
-
----
-
-### 2. Editar `artworks.ts`
-
-```ts
-{
-  id: '6',
-  image: BASE + 'artworks/006.jpg',
-  title: 'Nombre de la obra',
-  price: null,
-  description: null,
-  is_featured: false,
-  display_order: 6,
-  created_at: '',
-  category: 'marinas',
-  dimensions: '80 x 60 cm',
-}
-```
-
----
-
-## 🧩 Categorías disponibles
-
-* `todas`
-* `marinas`
-* `taperas`
-* `bodegones`
-* `otros`
-
----
-
-## 🧭 Cómo cambiar imágenes del sitio
-
-Editar:
-
-```bash
-/src/content/siteContent.ts
-```
-
-Ejemplo:
-
-```ts
-hero: {
-  image: BASE + 'site/hero.jpg',
-}
-```
-
----
-
-## ⚠️ IMPORTANTE — GitHub Pages
-
-El proyecto usa:
-
-```ts
-import.meta.env.BASE_URL
-```
-
-👉 necesario porque GitHub Pages sirve el sitio desde:
-
-```
-/galeria-de-arte/
-```
-
----
-
-## 🚀 Deploy
 
 ### Build
-
 ```bash
 npm run build
 ```
 
----
+### Adding a new artwork
+1. Add the image to `public/artworks/`.
+2. Add an entry to `src/data/artworks.ts` with its metadata (title, category, dimensions, etc.).
 
-### Deploy
+> Note: the project uses `import.meta.env.BASE_URL` because GitHub Pages serves the site from the `/galeria-de-arte/` subpath.
 
-```bash
-npm run deploy
-```
-
-👉 publica en branch `gh-pages`
-
----
-
-## 🔄 Flujo de actualización
-
-```bash
-git add .
-git commit -m "feat: agregar nuevas obras"
-git push
-npm run deploy
-```
-
----
-
-## ⚡ Performance
-
-* Lazy loading en imágenes no críticas
-* Hero optimizado (above-the-fold)
-* Assets estáticos desde `/public`
-
----
-
-## 📌 Mejoras futuras
-
-* Compresión de imágenes
-* SEO (meta tags, Open Graph)
-* Páginas individuales por obra
-* CMS o integración API
-* Deploy automático (GitHub Actions)
-
----
-
-## 👤 Autor
-
-Proyecto desarrollado por Rodrigo Navone.
-
----
+## 👤 Author
+**Rodrigo Navone**
+[GitHub](https://github.com/Rodri1923) · [LinkedIn](https://www.linkedin.com/in/rodrigonavone)
