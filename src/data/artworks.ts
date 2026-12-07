@@ -25,7 +25,7 @@ import type { Artwork } from '../types/artwork'
 export const artworks: Artwork[] = [
   {
     id: '1',
-    image: '/artworks/001.jpg',
+    image: `${import.meta.env.BASE_URL}artworks/001.jpg`,
     title: 'Camino del Rosedal',
 
     // Precio opcional (puede usarse en futuras features de venta)
@@ -52,7 +52,7 @@ export const artworks: Artwork[] = [
 
   {
     id: '2',
-    image: '/artworks/002.jpg',
+    image: `${import.meta.env.BASE_URL}artworks/002.jpg`,
     title: 'Puerto Italia',
     price: null,
     description: null,
@@ -65,7 +65,7 @@ export const artworks: Artwork[] = [
 
   {
     id: '3',
-    image: '/artworks/003.jpg',
+    image: `${import.meta.env.BASE_URL}artworks/003.jpg`,
     title: 'Madre Tierra',
     price: null,
     description: null,
@@ -78,7 +78,7 @@ export const artworks: Artwork[] = [
 
   {
     id: '4',
-    image: '/artworks/004.jpg',
+    image: `${import.meta.env.BASE_URL}artworks/004.jpg`,
     title: 'Castillo Escondido',
     price: null,
     description: null,
@@ -91,7 +91,7 @@ export const artworks: Artwork[] = [
 
   {
     id: '5',
-    image: '/artworks/005.jpg',
+    image: `${import.meta.env.BASE_URL}artworks/005.jpg`,
     title: 'Atardecer campestre',
     price: null,
     description: null,
