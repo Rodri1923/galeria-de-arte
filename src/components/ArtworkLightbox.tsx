@@ -64,25 +64,30 @@ function ArtworkLightbox({ artwork, onClose }: ArtworkLightboxProps) {
             display: 'block',
           }}
         />
-
-        {/* Botón cerrar */}
-        <button
-          onClick={onClose}
-          aria-label="Cerrar visor de imagen"
-          style={{
-            position: 'absolute',
-            top: '-40px',
-            right: '0',
-            background: 'transparent',
-            border: 'none',
-            color: 'white',
-            fontSize: '24px',
-            cursor: 'pointer',
-          }}
-        >
-          ✕
-        </button>
       </div>
+
+      {/* Botón cerrar: fijo en la esquina de la pantalla, así nunca queda fuera de la ventana */}
+      <button
+        onClick={(e) => {
+          e.stopPropagation()
+          onClose()
+        }}
+        aria-label="Cerrar visor de imagen"
+        style={{
+          position: 'fixed',
+          top: '16px',
+          right: '16px',
+          width: '44px',
+          height: '44px',
+          background: 'transparent',
+          border: 'none',
+          color: 'white',
+          fontSize: '24px',
+          cursor: 'pointer',
+        }}
+      >
+        ✕
+      </button>
     </div>
   )
 }
