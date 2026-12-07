@@ -6,6 +6,8 @@
 
 🔗 **Live demo:** https://rodri1923.github.io/galeria-de-arte/
 
+<p align="center"><img src="docs/screenshot-home.jpg" alt="Gallery home" width="48%"> <img src="docs/screenshot-gallery.jpg" alt="Artworks section" width="48%"></p>
+
 ## 📋 Overview
 A frontend project focused on a clean separation between content, data, and presentation, so the site can be updated and maintained over time without touching component code. Built with strict TypeScript typing throughout.
 
