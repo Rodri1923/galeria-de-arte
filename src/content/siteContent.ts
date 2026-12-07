@@ -25,7 +25,7 @@ export const siteContent = {
   // Imagen principal del landing.
   // Debe ser visualmente fuerte (impacto inicial).
   hero: {
-    image: '/site/hero.jpg',
+    image: `${import.meta.env.BASE_URL}site/hero.jpg`,
   },
 
   // =========================
@@ -35,8 +35,8 @@ export const siteContent = {
   // leftImage  → bloque superior izquierdo
   // rightImage → bloque inferior derecho
   alternatingSection: {
-    leftImage: '/site/alt-left.jpg',
-    rightImage: '/site/alt-right.jpg',
+    leftImage: `${import.meta.env.BASE_URL}site/alt-left.jpg`,
+    rightImage: `${import.meta.env.BASE_URL}site/alt-right.jpg`,
   },
 
   // =========================
@@ -45,7 +45,7 @@ export const siteContent = {
   // Imagen destacada editorial.
   // No debería repetirse con hero salvo intención.
   featured: {
-    image: '/site/featured.jpg',
+    image: `${import.meta.env.BASE_URL}site/featured.jpg`,
   },
 } as const
 
